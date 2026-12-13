@@ -20,10 +20,11 @@ Multiple players join a shared board. Each owns a counter and sees the map from
 (or hidden NPCs') counters are unless their own POV can actually see them.
 A GM/referee sees everything and authors the board.
 
-## The front door (`/`) — host a table
+## Host a table (`/host`)
 
-Visiting `/` is the **GM hosting view** (`web/index.html` → `web/src/play.ts`,
-`location.pathname === '/'`). On first load it generates a random starship deck,
+Ordinary visits to `/` open [Cepheus Maps](https://cepheus.onl/maps).
+Visiting `/host` opens the **GM hosting view** (`web/index.html` → `web/src/play.ts`).
+On first load it generates a random starship deck,
 renders it to a PNG, and publishes it to a freshly-minted table
 (`web/src/host.ts` `publishGeneratedDeck` — generate → render → `POST /map` →
 `POST /board`), then connects as the GM. The minted table id is reflected into
@@ -34,7 +35,8 @@ id; the DO hot-swaps the board for everyone). The routes:
 
 | Route | Page | Role |
 | --- | --- | --- |
-| `/` | `play.ts` (host) | GM hosting a generated deck, sees all |
+| `/host` | `play.ts` (host) | GM hosting a generated deck, sees all |
+| `/?table=<id>` or `/host?table=<id>` | `play.ts` (host) | Rejoin a table without publishing a new map |
 | `/play?table=<id>` | `play.ts` | Player — own POV, fog, validated moves |
 | `/play?table=<id>&gm=1` | `play.ts` | GM spectator on an existing table |
 | `/edit` | `main.tsx` | Authoring tool — generate / import / trace walls |

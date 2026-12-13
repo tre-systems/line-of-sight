@@ -1,13 +1,15 @@
 # Line of Sight
 
 A browser-first **Cepheus tactical-map toolkit** by Total Reality Engineering,
-deployed on Cloudflare Workers at [los.tre.systems](https://los.tre.systems). One
+deployed on Cloudflare Workers. [los.tre.systems](https://los.tre.systems)
+opens [Cepheus Maps](https://cepheus.onl/maps). Existing table bookmarks
+stay on the table origin. One
 Vite build serves three apps that share a deterministic, framework-free core for
 geometry, line of sight, Cepheus rules, dice, and pathfinding.
 
 ## The apps
 
-- **Multiplayer table** (`/` host, `/play` player/GM) — a GM hosts a generated
+- **Multiplayer table** ([host a table](https://los.tre.systems/host), `/play` player/GM) — a GM hosts a generated
   starship deck; each player joins with their own **server-authoritative point of
   view** and fog of war (one Durable Object per table), so you only see other
   tokens your counter can actually see. See [`docs/MULTIPLAYER.md`](docs/MULTIPLAYER.md).

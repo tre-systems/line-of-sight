@@ -28,7 +28,7 @@ const headless = process.env.LOS_E2E_HEADED !== '1'
 // route's bundle injects into the static `<div id="app">` shell during its
 // first render, so waiting for it to attach proves the bundle loaded and ran.
 const ROUTES = [
-  {path: '/', ready: '#board', label: 'host'},
+  {path: '/host', ready: '#board', label: 'host'},
   {path: '/play', ready: '#board', label: 'player'},
   {path: '/edit', ready: '#runtimeStatus', label: 'editor'},
   {path: '/solo', ready: '#solo-canvas', label: 'solo'}
@@ -57,6 +57,33 @@ try {
 } catch (error) {
   fail('healthz', error instanceof Error ? error.message : String(error))
 }
+
+// Check redirects without contacting Cepheus or opening any table connections.
+for (const [path, method] of [
+  ['/', 'GET'],
+  ['/?source=bookmark', 'HEAD'],
+  ['/?table=smoke', 'GET']
+]) {
+  const res = await fetch(BASE + path, {method, redirect: 'manual'})
+  const target = res.headers.get('location')
+  if (path.includes('table=')) {
+    if (res.status !== 200 || target || !(await res.text()).includes('id="app"')) {
+      fail('rejoin', 'Legacy table link does not serve the host app')
+    } else pass('rejoin')
+  } else if (
+    res.status !== 302 ||
+    target !== 'https://cepheus.onl/maps#' ||
+    res.headers.get('referrer-policy') !== 'no-referrer'
+  ) {
+    fail('redirect', `Unexpected response for ${method} ${path}`)
+  } else pass('redirect', method)
+}
+
+// The static fallback must never return the SPA for a table API request.
+const invalid = await fetch(`${BASE}/api/tables/smoke/auth`, {redirect: 'manual'})
+if (invalid.status !== 400 || !invalid.headers.get('content-type')?.includes('application/json')) {
+  fail('api', 'Expected a JSON validation error')
+} else pass('api')
 
 // 2) Each route boots cleanly.
 const browser = await chromium.launch({headless})

@@ -48,7 +48,7 @@ jobs:
 
   # Route smoke test. Hermetic: builds the client, runs the Worker (Durable
   # Object + R2) in wrangler's *local* simulator — no Cloudflare account,
-  # secrets, or deployed target needed — and loads every route (/, /play, /edit,
+  # secrets, or deployed target needed — and tests the redirect and routes (/host, /play, /edit,
   # /solo) in headless Chromium, asserting each bundle boots its key element with
   # no console/page errors, plus a /healthz check. It deliberately does not drive
   # the multiplayer game flow: that is too coupled to fast-moving UI and movement
@@ -115,18 +115,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build and deploy Worker
-        run: |
-          npm run build
-          npx wrangler deploy \
-            --var SENTRY_ENVIRONMENT:production \
-            --var SENTRY_PROJECT:line-of-sight \
-            --var SENTRY_RELEASE:${{ github.sha }}
+      - name: Build client
+        run: npm run build
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           SENTRY_ENVIRONMENT: production
           SENTRY_ORG: ${{ vars.SENTRY_ORG || 'total-reality-engineering' }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT || 'line-of-sight' }}
@@ -134,3 +126,14 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN || vars.SENTRY_DSN }}
           VITE_SENTRY_ENVIRONMENT: production
           VITE_SENTRY_RELEASE: ${{ github.sha }}
+
+      - name: Deploy Worker
+        run: |
+          npx wrangler deploy \
+            --var SENTRY_ENVIRONMENT:production \
+            --var SENTRY_PROJECT:line-of-sight \
+            --var SENTRY_RELEASE:${{ github.sha }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}

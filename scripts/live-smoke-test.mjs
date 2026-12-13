@@ -22,7 +22,7 @@ page.on('pageerror', (error) => {
 })
 
 try {
-  await page.goto(`${baseUrl}/`, {waitUntil: 'networkidle', timeout: 60_000})
+  await page.goto(`${baseUrl}/edit`, {waitUntil: 'networkidle', timeout: 60_000})
   await page.locator('#boardCanvas').waitFor({state: 'attached', timeout: 10_000})
 
   await page.getByRole('tab', {name: 'Map'}).click()

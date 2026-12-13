@@ -57,8 +57,8 @@ for (const image of counterPortraits.values()) {
   image.addEventListener('load', bumpPortraitTick)
 }
 
-// Mode is derived from the path: `/` is the GM host front door (auto-generates a
-// deck, publishes it, and runs the table); `/play` is a player (or GM spectator
+// `/host` starts a table and `/?table=…` rejoins an existing one. A new host
+// generates and publishes a deck. `/play` is a player (or GM spectator
 // with ?gm=1). The host renders as a GM (sees all, no fog) plus a hosting panel.
 const params = new URLSearchParams(location.search)
 const isHost = location.pathname === '/' || location.pathname === '/host'

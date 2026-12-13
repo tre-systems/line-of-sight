@@ -7,7 +7,7 @@ import {sentryVitePlugin} from '@sentry/vite-plugin'
 const entry = (name: string): string => new URL(`./web/${name}`, import.meta.url).pathname
 
 const staticShellUrls = [
-  '/',
+  '/host',
   '/solo',
   '/controller',
   '/manifest.webmanifest',
@@ -121,7 +121,7 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: Boolean(process.env.SENTRY_AUTH_TOKEN),
     rollupOptions: {
-      // Multi-page. The front door (index, route `/`) is the live GM host/table
+      // Multi-page. The index shell (/host and /?table=…) is the live GM host/table
       // client; play (route `/play`) is the player/GM-spectator client — both run
       // web/src/play.ts. edit (route `/edit`) is the authoring tool (main.tsx)
       // with the deck generator and image import.

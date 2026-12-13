@@ -55,7 +55,7 @@ const navigationFallback = async (url) => {
   if (exact) return exact
   if (url.pathname.startsWith('/solo')) return caches.match('/solo')
   if (url.pathname.startsWith('/controller')) return caches.match('/controller')
-  return caches.match('/')
+  return caches.match('/host')
 }
 
 self.addEventListener('fetch', (event) => {

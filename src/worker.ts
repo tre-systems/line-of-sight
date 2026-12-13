@@ -28,6 +28,23 @@ const handler = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
 
+    // Existing GM bookmarks rejoin on this origin. Never send table credentials
+    // to Maps, including any fragment a browser would inherit on redirect.
+    if (
+      url.pathname === '/' &&
+      !url.searchParams.get('table') &&
+      (request.method === 'GET' || request.method === 'HEAD')
+    ) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          location: 'https://cepheus.onl/maps#',
+          'cache-control': 'no-store',
+          'referrer-policy': 'no-referrer'
+        }
+      })
+    }
+
     if (url.pathname === '/healthz') {
       return Response.json({
         ok: true,

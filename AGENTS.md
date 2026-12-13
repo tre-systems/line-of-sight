@@ -42,10 +42,11 @@ Live verification should include:
   `los.ts` (geometry + image analysis), `rules.ts` (Cepheus movement/initiative/
   visibility + the domain model), `dice.ts`, and `pathfinding.ts`. No DOM/Cloudflare.
 - `web/` is the browser UI built by Vite, with four routes from one build:
-  `/` + `/play` (multiplayer table, `web/src/play.ts`), `/edit` (authoring tool,
+  `/host` + `/play` (multiplayer table, `web/src/play.ts`), `/edit` (authoring tool,
   `web/src/main.tsx`), and `/solo` (single-player game, `web/src/solo.ts` +
   `web/src/solo/`; see [`docs/SOLO.md`](docs/SOLO.md)).
-- `src/worker.ts` is the Cloudflare Worker: it routes the table API to the
+- `src/worker.ts` redirects ordinary root visits to Cepheus Maps, preserves
+  `/?table=…` host links, routes the table API to the
   `GameTable` Durable Object (`src/game-table.ts`) and otherwise serves the
   static build; `src/protocol.ts` is the multiplayer transport layer.
 - `wrangler.toml` owns Cloudflare deployment config for `los.tre.systems`.

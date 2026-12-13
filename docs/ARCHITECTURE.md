@@ -1,7 +1,7 @@
 # Line of Sight Architecture
 
 Line of Sight is a Cepheus tactical-map toolkit — a map **editor** (`/edit`), a
-multiplayer **table** (`/`, `/play`), and a single-player **game** (`/solo`) — on
+multiplayer **table** (`/host`, `/play`), and a single-player **game** (`/solo`) — on
 one shared, deterministic core. Every app is built from three layers with a
 strict, one-directional dependency rule.
 
@@ -39,7 +39,8 @@ a status string; the app renders with the 2D canvas regardless. Detailed in
 
 ### Cloudflare Worker — `src/worker.ts`
 
-A thin shell that answers `GET /healthz` and otherwise delegates to the static
+A thin shell that redirects ordinary root visits to Cepheus Maps, answers
+`GET /healthz`, routes the table and solo APIs, and otherwise delegates to the static
 `ASSETS` binding (the Vite build in `dist/client`). `wrangler.toml` wires it up:
 `main = "src/worker.ts"`, the `dist/client` assets directory with
 `not_found_handling = "single-page-application"` (unknown paths fall back to the
