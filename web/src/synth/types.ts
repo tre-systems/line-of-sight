@@ -6,15 +6,7 @@ import type {Occluder} from '../../../core/los'
 // A room's function. Drives furniture and labelling; the LLM can target these
 // when steering a layout from a natural-language brief.
 export type RoomType =
-  | 'bridge'
-  | 'quarters'
-  | 'cargo'
-  | 'medbay'
-  | 'engineering'
-  | 'common'
-  | 'fresher'
-  | 'storage'
-  | 'airlock'
+  'bridge' | 'quarters' | 'cargo' | 'medbay' | 'engineering' | 'common' | 'fresher' | 'storage' | 'airlock'
 
 // Visual/structural theme. Influences palette and room mix.
 export type Theme = 'civilian' | 'military' | 'industrial' | 'derelict'

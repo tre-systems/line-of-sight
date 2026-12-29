@@ -538,18 +538,7 @@ const noiseHit = (
 }
 
 export type UiSound =
-  | 'move'
-  | 'select'
-  | 'door'
-  | 'reload'
-  | 'medkit'
-  | 'pickup'
-  | 'push'
-  | 'endTurn'
-  | 'wave'
-  | 'win'
-  | 'lose'
-  | 'denied'
+  'move' | 'select' | 'door' | 'reload' | 'medkit' | 'pickup' | 'push' | 'endTurn' | 'wave' | 'win' | 'lose' | 'denied'
 
 /** Play a short synthesised sound for a game interaction. */
 export const playUi = (kind: UiSound): void => {

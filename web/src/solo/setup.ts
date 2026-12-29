@@ -293,7 +293,7 @@ export const createSoloGame = (seed: number, rng: Rng = Math.random): SoloState 
     props,
     containers,
     locks,
-    turnPtr: firstPc >= 0 ? firstPc : 0,
+    turnPtr: Math.max(firstPc, 0),
     round: 1,
     wave: 1,
     wavesTotal: WAVES_TOTAL,
